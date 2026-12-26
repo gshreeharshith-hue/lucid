@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Favicon + OG image version of components/Logo.tsx. Keep the shapes in sync. -->
+  <defs>
+    <linearGradient id="lens" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6" />
+      <stop offset="0.5" stop-color="#6366F1" />
+      <stop offset="1" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="beam" x1="19.5" y1="1" x2="12.5" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lens)" />
+  <path d="M19 1h1l-5.5 30h-4z" fill="url(#beam)" />
+  <path d="M11 10.5 6 16l5 5.5M21 10.5l5 5.5-5 5.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
