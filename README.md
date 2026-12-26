@@ -35,7 +35,7 @@
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph browser["Browser"]
     editor["Code editor"]
     hook["useExplain hook"]
