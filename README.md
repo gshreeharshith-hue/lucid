@@ -3,7 +3,7 @@
   <h1>Lucid</h1>
   <p><strong>See through your code.</strong></p>
   <p>Paste any code and get a clear, structured AI explanation, written for your level.</p>
-  <!-- TODO: after deploying, add your link here: <a href="https://YOUR-SITE.vercel.app">Live demo</a> -->
+  <p><a href="https://lucid-khaki-three.vercel.app"><strong>See the site</strong></a> (design and editor only: the free AI runs on your own computer)</p>
 </div>
 
 ![Lucid's landing page](docs/landing.jpg)
