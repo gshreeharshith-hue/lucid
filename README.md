@@ -3,7 +3,7 @@
   <h1>Lucid</h1>
   <p><strong>See through your code.</strong></p>
   <p>Paste any code and get a clear, structured AI explanation, written for your level.</p>
-  <p><a href="https://lucid-khaki-three.vercel.app"><strong>See the site</strong></a> (design and editor only: the free AI runs on your own computer)</p>
+  <p><a href="https://lucid-khaki-three.vercel.app"><strong>Try the demo</strong></a> (sample answers for the built-in examples: the live AI runs on your own computer)</p>
 </div>
 
 ![Lucid's landing page](docs/landing.jpg)
@@ -81,7 +81,7 @@ components/workspace/ The editor, controls, results and history
 components/ui/        shadcn/ui building blocks
 hooks/                useExplain (one request's state) and useHistory
 lib/                  Code shared by the browser and the server
-lib/server/           Server-only code: Ollama and Claude, prompts, rate limit
+lib/server/           Server-only code: Ollama, Claude, demo answers, prompts, rate limit
 types/                Shared TypeScript types
 ```
 
@@ -140,7 +140,7 @@ All of these are optional. Set them in `.env.local`.
 2. In Vercel, choose [**Add New Project**](https://vercel.com/new) and import the repository. The default build settings are right.
 3. Deploy.
 
-**Live explanations need Claude.** Vercel's servers can't reach the Ollama on your computer. Without a Claude key, the public site shows the landing page and the editor, and pressing Explain says that explanations are off on the demo.
+**Live explanations need Claude.** Vercel's servers can't reach the Ollama on your computer. Without a Claude key, the public site answers only the built-in examples, using answers saved earlier from Ollama and labelled as samples. They're in `lib/server/samples.json`. A small model makes mistakes, so these were picked from several attempts, some with the model's slower thinking mode on. Everyday answers can be less accurate.
 
 To turn them on:
 

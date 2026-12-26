@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/workspace/EmptyState";
 import { LoadingState } from "@/components/workspace/LoadingState";
 import { Markdown } from "@/components/workspace/Markdown";
 import {
+  DemoLimit,
   FailedState,
   IncompleteNotice,
 } from "@/components/workspace/ResultProblem";
@@ -80,6 +81,8 @@ export function ResultsPanel({
           <EmptyState onRunExample={onRunExample} />
         ) : state.status === "loading" ? (
           <LoadingState />
+        ) : state.status === "failed" && state.isDemoLimit ? (
+          <DemoLimit message={state.message} onRunExample={onRunExample} />
         ) : state.status === "failed" ? (
           <FailedState
             message={state.message}

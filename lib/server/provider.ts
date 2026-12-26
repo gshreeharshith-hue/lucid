@@ -18,6 +18,8 @@ export class ProviderError extends Error {
   constructor(
     readonly status: number,
     message: string,
+    /** True when nothing broke: the public demo just can't explain new code. */
+    readonly isDemoLimit = false,
   ) {
     super(message);
     this.name = "ProviderError";

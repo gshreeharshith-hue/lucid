@@ -11,6 +11,8 @@ export class ExplainError extends Error {
     message: string,
     /** True when the text received so far should be thrown away. */
     readonly discard = false,
+    /** True when nothing broke: the public demo can't explain new code. */
+    readonly isDemoLimit = false,
   ) {
     super(message);
     this.name = "ExplainError";
@@ -40,7 +42,7 @@ export async function* streamExplanation(
   });
 
   if (!response.ok || !response.body) {
-    throw new ExplainError(await readErrorMessage(response));
+    throw await readError(response);
   }
 
   for await (const line of readLines(response.body)) {
@@ -60,12 +62,13 @@ export async function* streamExplanation(
   throw new ExplainError("The connection was lost. Please try again.");
 }
 
-async function readErrorMessage(response: Response): Promise<string> {
+async function readError(response: Response): Promise<ExplainError> {
   try {
     const body = (await response.json()) as Partial<ExplainErrorBody>;
-    if (body.error) return body.error;
+    if (body.error)
+      return new ExplainError(body.error, false, body.isDemoLimit);
   } catch {
     // Not JSON: probably an error page from the host, not from our route.
   }
-  return "Something went wrong. Please try again.";
+  return new ExplainError("Something went wrong. Please try again.");
 }

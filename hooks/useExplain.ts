@@ -29,14 +29,19 @@ export type ExplainState =
       markdown: string;
       notice: string | null;
     }
-  | { status: "failed"; request: ExplainRequest; message: string };
+  | {
+      status: "failed";
+      request: ExplainRequest;
+      message: string;
+      isDemoLimit: boolean;
+    };
 
 type Action =
   | { type: "start"; request: ExplainRequest }
   | { type: "chunk"; text: string }
   | { type: "finish" }
   | { type: "stop" }
-  | { type: "fail"; message: string; discard: boolean }
+  | { type: "fail"; message: string; discard: boolean; isDemoLimit: boolean }
   | { type: "show"; request: ExplainRequest; markdown: string };
 
 function reducer(state: ExplainState, action: Action): ExplainState {
@@ -79,7 +84,12 @@ function reducer(state: ExplainState, action: Action): ExplainState {
       // Half an answer is usually still useful, so keep it unless told not to.
       return markdown && !action.discard
         ? { status: "done", request, markdown, notice: action.message }
-        : { status: "failed", request, message: action.message };
+        : {
+            status: "failed",
+            request,
+            message: action.message,
+            isDemoLimit: action.isDemoLimit,
+          };
   }
 }
 
@@ -116,7 +126,15 @@ export function useExplain() {
         const known = error instanceof ExplainError ? error : null;
         const message =
           known?.message ?? "Something went wrong. Please try again.";
-        dispatch({ type: "fail", message, discard: known?.discard ?? false });
+        const isDemoLimit = known?.isDemoLimit ?? false;
+        dispatch({
+          type: "fail",
+          message,
+          discard: known?.discard ?? false,
+          isDemoLimit,
+        });
+        // Expected on the public demo, and the panel already explains it.
+        if (isDemoLimit) return null;
         // The panel keeps the message on screen. The toast is for people who are
         // looking elsewhere, and it's what screen readers announce. The shared id
         // replaces the last error instead of stacking a second one.

@@ -1,6 +1,8 @@
 import { CircleAlert, RotateCw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ExampleList } from "@/components/workspace/EmptyState";
+import type { CodeExample } from "@/lib/examples";
 
 interface ResultProblemProps {
   message: string;
@@ -23,6 +25,33 @@ export function FailedState({ message, onRetry }: ResultProblemProps) {
       <Button variant="outline" onClick={onRetry} className="mt-6">
         <RotateCw data-icon="inline-start" /> Try again
       </Button>
+    </div>
+  );
+}
+
+interface DemoLimitProps {
+  message: string;
+  onRunExample: (example: CodeExample) => void;
+}
+
+/**
+ * For the public demo, when it has no answer for someone's code. Nothing is
+ * broken and trying again won't help, so it offers something that works.
+ */
+export function DemoLimit({ message, onRunExample }: DemoLimitProps) {
+  return (
+    <div className="flex min-h-full flex-col items-center justify-center py-6 text-center">
+      <h3 className="font-display text-3xl tracking-tight">
+        This demo has no live AI
+      </h3>
+      {/* Read out by screen readers, since this screen has no error toast. */}
+      <p
+        role="alert"
+        className="mt-2 max-w-sm text-sm text-pretty text-muted-foreground"
+      >
+        {message}
+      </p>
+      <ExampleList onRunExample={onRunExample} />
     </div>
   );
 }

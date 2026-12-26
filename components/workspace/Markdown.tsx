@@ -25,6 +25,11 @@ const components: Components = {
       {children}
     </ol>
   ),
+  blockquote: ({ children }) => (
+    <blockquote className="mb-8 rounded-lg border border-brand-violet/25 bg-brand-violet/10 px-4 text-sm">
+      {children}
+    </blockquote>
+  ),
   li: ({ children }) => <li className="pl-1 leading-7">{children}</li>,
   strong: ({ children }) => (
     <strong className="font-semibold text-foreground">{children}</strong>

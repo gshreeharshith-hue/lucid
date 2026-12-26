@@ -33,6 +33,8 @@ export type ExplainEvent =
 /** The JSON body of every non-200 response from POST /api/explain. */
 export interface ExplainErrorBody {
   error: string;
+  /** Set when the public demo has no saved answer for this code. */
+  isDemoLimit?: boolean;
 }
 
 /** A finished answer saved in the visitor's browser. */

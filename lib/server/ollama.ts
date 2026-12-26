@@ -54,7 +54,10 @@ export const startOllama: StartExplanation = async (request, signal) => {
     signal,
   }).catch((error: unknown) => {
     console.error("[ollama]", error);
-    throw new ProviderError(503, notRunningMessage());
+    throw new ProviderError(
+      503,
+      "Lucid can’t reach Ollama. Open the Ollama app, then try again.",
+    );
   });
 
   if (!response.ok || !response.body) {
@@ -99,12 +102,4 @@ async function* toExplainEvents(
 
 function partial(message: string): ExplainEvent {
   return { type: "error", message, discard: false };
-}
-
-function notRunningMessage(): string {
-  // Vercel sets this variable. There is no Ollama on its servers, so telling a
-  // visitor to open an app would make no sense.
-  return process.env.VERCEL
-    ? "Explanations are off on this public demo, because Lucid’s AI runs on the developer’s own computer."
-    : "Lucid can’t reach Ollama. Open the Ollama app, then try again.";
 }

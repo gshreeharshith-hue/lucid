@@ -46,7 +46,11 @@ export async function POST(request: Request): Promise<Response> {
     });
   } catch (error) {
     if (error instanceof ProviderError) {
-      return errorResponse(error.status, error.message);
+      const { status, message, isDemoLimit } = error;
+      return Response.json(
+        { error: message, isDemoLimit } satisfies ExplainErrorBody,
+        { status },
+      );
     }
     console.error("[explain]", error);
     return errorResponse(500, "Something went wrong. Please try again.");

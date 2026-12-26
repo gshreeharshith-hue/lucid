@@ -17,24 +17,31 @@ export function EmptyState({ onRunExample }: EmptyStateProps) {
       <p className="mt-2 max-w-xs text-sm text-pretty text-muted-foreground">
         Your explanation will appear here. Or start with one of these:
       </p>
-      <ul className="mt-6 flex w-full max-w-sm flex-col gap-2">
-        {examples.map((example) => (
-          <li key={example.id}>
-            <button
-              type="button"
-              onClick={() => onRunExample(example)}
-              className="group flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border bg-background/40 px-4 py-2 text-left text-sm transition-colors outline-none hover:border-brand-violet/40 hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              {example.prompt}
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </button>
-          </li>
-        ))}
-      </ul>
+      <ExampleList onRunExample={onRunExample} />
     </div>
+  );
+}
+
+/** The built-in examples as buttons. Pressing one runs it straight away. */
+export function ExampleList({ onRunExample }: EmptyStateProps) {
+  return (
+    <ul className="mt-6 flex w-full max-w-sm flex-col gap-2">
+      {examples.map((example) => (
+        <li key={example.id}>
+          <button
+            type="button"
+            onClick={() => onRunExample(example)}
+            className="group flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border bg-background/40 px-4 py-2 text-left text-sm transition-colors outline-none hover:border-brand-violet/40 hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            {example.prompt}
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
